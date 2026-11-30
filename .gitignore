@@ -1,0 +1,4 @@
+.DS_Store
+# full-size original downloads (not used by the site; keeps the repo small)
+assets/src/
+.vercel

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Huco Chocolates – Handcrafted Dark Chocolate from Bengaluru</title>
+  <meta name="description" content="Huco Chocolates: handcrafted dark chocolate bars, truffles and special editions with 60% premium cocoa. 100% natural, no preservatives. All over India delivery.">
+  <meta name="theme-color" content="#1d0f0a">
+  <link rel="icon" href="assets/img/logo.png">
+  <meta property="og:title" content="Huco Chocolates – Crafted with Love & Purity">
+  <meta property="og:description" content="Handcrafted dark chocolate. 60% premium cocoa. 100% natural.">
+  <meta property="og:image" content="assets/img/banner-1.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+Kannada:wght@600;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/special-almond.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="Huco Chocolates home">
+    <span class="nav__heart" aria-hidden="true"></span>
+    <span class="nav__word"><b class="kn">ಹುಕೋ</b><b>Huco</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#top" data-spy="top" class="is-active">Home</a>
+    <a href="#box" data-spy="box">Gift box</a>
+    <a href="#editions" data-spy="editions">Editions</a>
+    <a href="#catalogue" data-spy="catalogue">Catalogue</a>
+    <a href="#story" data-spy="story">Story</a>
+  </nav>
+  <div class="nav__cta">
+    <a class="btn btn--ghost" href="https://hucochocolates.in/shop/" target="_blank" rel="noopener">Shop online</a>
+    <a class="btn btn--gold" href="#order">Order now <i class="btn__dot">→</i></a>
+  </div>
+  <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <a href="#top">Home</a><a href="#box">Gift box</a><a href="#editions">Editions</a>
+  <a href="#catalogue">Catalogue</a><a href="#story">Story</a><a href="#order">Order now</a>
+  <a href="https://hucochocolates.in/shop/" target="_blank" rel="noopener">Shop online ↗</a>
+</div>
+
+<main id="top">
+
+<!-- ================= 1. HERO: COCOA TURNTABLE ================= -->
+<section class="hero" id="hero" aria-label="Signature bars">
+  <div class="hero__copy">
+    <p class="eyebrow eyebrow--light"><span class="kn">ಹುಕೋ</span> Huco Chocolates · Bengaluru</p>
+    <p class="hero__count"><b id="heroIdx">01</b> / <span id="heroTotal">08</span> <i></i> <span id="heroCat">Premium bars</span></p>
+    <h1 class="hero__name" id="heroName"><span>Special</span><em>Dark</em></h1>
+    <p class="hero__desc" id="heroDesc"></p>
+    <div class="hero__buy">
+      <p class="hero__price"><s id="heroMrp"></s><b id="heroPrice"></b></p>
+      <button class="btn btn--light" id="heroView">View the bar →</button>
+      <button class="btn btn--gold btn--sm" id="heroAdd">+ Add to box</button>
+    </div>
+    <div class="hero__ctrl">
+      <button class="round" id="heroPrev" aria-label="Previous bar">←</button>
+      <div class="hero__dash" id="heroDash"></div>
+      <button class="round" id="heroNext" aria-label="Next bar">→</button>
+    </div>
+    <p class="hero__hint"><i></i> Drag the turntable · tap a bar to look closer</p>
+  </div>
+
+  <div class="table" id="table">
+    <div class="table__disc" id="disc">
+      <svg class="table__ring" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs><path id="ringPath" d="M500,500 m-330,0 a330,330 0 1,1 660,0 a330,330 0 1,1 -660,0"/></defs>
+        <circle cx="500" cy="500" r="300" class="ring-line"/>
+        <circle cx="500" cy="500" r="232" class="ring-line ring-line--dash"/>
+        <text><textPath href="#ringPath" startOffset="0">60% COCOA · 100% NATURAL · CRAFTED WITH LOVE · NAMMA HUCO STYLE · 60% COCOA · 100% NATURAL · CRAFTED WITH LOVE ·</textPath></text>
+      </svg>
+      <div class="table__center"><img src="assets/img/logo.png" alt="" width="200" height="200"></div>
+      <div class="table__items" id="tableItems"></div>
+    </div>
+    <p class="open-pill" id="openPill"><i></i><span>Open now</span></p>
+  </div>
+  <span class="cocoa-dust" aria-hidden="true"></span>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+
+<!-- ================= 2. BUILD YOUR OWN BOX ================= -->
+<section class="box sec" id="box">
+  <div class="box__stage">
+    <div class="giftbox" id="giftbox">
+      <div class="giftbox__lid"><span>Your Huco box</span></div>
+      <div class="giftbox__grid" id="boxGrid"></div>
+      <p class="giftbox__empty" id="boxEmpty"><span>Tap <b>+</b> on any bar<br>to drop it in the box</span></p>
+    </div>
+  </div>
+
+  <header class="box__head">
+    <p class="eyebrow">Build it, gift it</p>
+    <h2 class="title">Fill your own <em>box</em></h2>
+  </header>
+
+  <div class="box__list">
+    <div class="tabs" id="boxTabs" role="tablist"></div>
+    <ul class="plist" id="boxList"></ul>
+  </div>
+
+  <aside class="ticket" id="ticket" aria-live="polite">
+    <header class="ticket__head">
+      <p class="ticket__count" id="ticketCount">0 items</p>
+      <h3>Your box</h3>
+      <button class="ticket__clear" id="ticketClear">Clear box</button>
+    </header>
+    <ul class="ticket__lines" id="ticketLines"><li class="ticket__none">Nothing yet. Start with a Special bar.</li></ul>
+    <footer class="ticket__foot">
+      <p><span>Total</span><b id="ticketTotal">₹0</b></p>
+      <button class="btn btn--gold btn--wide" id="ticketGo">Order this box <i class="btn__dot">→</i></button>
+    </footer>
+  </aside>
+</section>
+
+<!-- ================= 3. SMALL BATCH ================= -->
+<section class="batch" id="batch">
+  <div class="batch__media">
+    <img src="assets/img/banner-1.webp" alt="Cocoa pods and Huco dark chocolate bars" loading="lazy">
+  </div>
+  <div class="batch__copy">
+    <p class="eyebrow eyebrow--gold">Made in small batches</p>
+    <h2 class="batch__title">Real cocoa, <em>slow roasted,</em> honest ingredients.</h2>
+    <p class="batch__lead">Chocolate is not just a sweet, it's an emotion. Every bar we make is a blend of love, honesty and craftsmanship.</p>
+    <a class="btn btn--gold" href="#catalogue">See the catalogue <i class="btn__dot">→</i></a>
+  </div>
+  <div class="combos" id="combos"></div>
+</section>
+
+<!-- ================= 4. INSIDE HUCO STRIPS ================= -->
+<section class="strips-sec sec" id="inside">
+  <header class="sec__head">
+    <p class="eyebrow">The Huco promise</p>
+    <h2 class="title title--xl">Inside <em>every bar</em></h2>
+    <p class="sec__lead">Handcrafted, natural and wholesome. Here's what goes in, and what never does.</p>
+  </header>
+  <div class="strips" id="strips"></div>
+</section>
+
+<!-- ================= 5. SPECIAL EDITIONS REEL ================= -->
+<section class="reel" id="editions">
+  <div class="reel__pin">
+    <svg class="ribbon" id="ribbon" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true">
+      <path id="ribbonBand" class="ribbon__band"/>
+      <path id="ribbonPath" fill="none"/>
+      <text class="ribbon__text"><textPath id="ribbonText" href="#ribbonPath"></textPath></text>
+    </svg>
+    <div class="reel__head">
+      <h2 class="reel__type"><span id="typeWord">Limited</span><i class="caret"></i></h2>
+      <p class="reel__big">EDITIONS.</p>
+    </div>
+    <div class="reel__track" id="reelTrack"></div>
+    <div class="reel__bar"><span>Scroll →</span><i><b id="reelProg"></b></i><span id="reelNum">01 / 06</span></div>
+  </div>
+</section>
+
+<!-- ================= 6. OFFERS ================= -->
+<section class="offers sec" id="offers">
+  <div class="offer" id="offer">
+    <div class="offer__slides" id="offerSlides"></div>
+    <div class="offer__nav">
+      <button class="round round--dark" id="offerPrev" aria-label="Previous offer">←</button>
+      <div class="offer__dots" id="offerDots"></div>
+      <button class="round round--dark" id="offerNext" aria-label="Next offer">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. CATALOGUE BOOK ================= -->
+<section class="catalogue" id="catalogue">
+  <div class="catalogue__pin">
+    <header class="sec__head sec__head--tight">
+      <p class="eyebrow">The catalogue</p>
+      <h2 class="title">Open the <em>book</em></h2>
+    </header>
+    <div class="book-wrap"><div class="book" id="book"></div></div>
+    <div class="chips">
+      <button class="round round--brand" id="bookPrev" aria-label="Previous page">←</button>
+      <div class="chips__row" id="bookChips"></div>
+      <button class="round round--brand" id="bookNext" aria-label="Next page">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. FOUNDER STORY ================= -->
+<section class="story" id="story">
+  <div class="story__marquee" aria-hidden="true">
+    <div><span>Crafted with Love · Purity · Namma Huco ·&nbsp;</span><span>Crafted with Love · Purity · Namma Huco ·&nbsp;</span></div>
+  </div>
+  <div class="story__card">
+    <div class="story__photo">
+      <img src="assets/img/devil-collector.webp" alt="Huco special edition packaging" loading="lazy">
+      <span class="story__badge">Made in<br><b>Bengaluru</b></span>
+    </div>
+    <div class="story__copy">
+      <p class="eyebrow">Our journey</p>
+      <h2 class="title">A small dream, <em>made by hand.</em></h2>
+      <p>What started as a small dream has grown into a passion-driven brand, offering India authentic, natural, handcrafted chocolate. Bars are made in small batches with 60% premium cocoa and roasted almonds and peanuts. No artificial flavours, no preservatives.</p>
+      <blockquote id="founderQuote"></blockquote>
+      <p class="story__sig" id="founderSig"></p>
+      <div class="story__btns">
+        <a class="btn btn--brand" href="#order">Order a box <i class="btn__dot">→</i></a>
+        <a class="btn btn--line" id="founderLink" target="_blank" rel="noopener">Meet the founder ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. EVERY MOMENT HAS A BAR ================= -->
+<section class="moments" id="moments">
+  <div class="moments__card">
+    <header class="moments__head">
+      <p class="eyebrow eyebrow--gold">For every occasion</p>
+      <h2>Every moment has a bar.</h2>
+    </header>
+    <div class="moments__viewport"><div class="moments__track" id="momentsTrack"></div></div>
+  </div>
+</section>
+
+<!-- ================= 10. ORDER ================= -->
+<section class="order sec" id="order">
+  <div class="order__card">
+    <div class="order__visual">
+      <div class="order__slides" id="orderSlides"></div>
+      <div class="order__over">
+        <p class="eyebrow eyebrow--gold">Delivered all over India</p>
+        <h2>Order your <em>chocolate.</em></h2>
+      </div>
+      <div class="slip" id="slip">
+        <p class="slip__k">Order slip</p>
+        <dl>
+          <dt>Box</dt><dd id="slipBox">Not built yet</dd>
+          <dt>Total</dt><dd id="slipTotal">₹0</dd>
+          <dt>Deliver to</dt><dd id="slipCity">—</dd>
+          <dt>Packing</dt><dd id="slipPack">Standard</dd>
+        </dl>
+        <span class="slip__stamp" id="slipStamp">Sent</span>
+      </div>
+    </div>
+
+    <form class="order__form" id="orderForm" novalidate>
+      <p class="order__pre" id="orderPre" hidden></p>
+      <fieldset>
+        <legend>Quick add</legend>
+        <div class="quick" id="quick"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Packing</legend>
+        <div class="chipset" id="packing">
+          <label><input type="radio" name="pack" value="Standard" checked><span>Standard</span></label>
+          <label><input type="radio" name="pack" value="Gift wrap"><span>Gift wrap</span></label>
+          <label><input type="radio" name="pack" value="Gift wrap + note"><span>Gift + note</span></label>
+        </div>
+      </fieldset>
+      <div class="fields">
+        <label><span>Your name</span><input name="name" required autocomplete="name" placeholder="Name"></label>
+        <label><span>Phone</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+        <label><span>City / Pincode</span><input name="city" required autocomplete="address-level2" placeholder="Bengaluru 560055"></label>
+        <label class="fields__wide"><span>Address &amp; note</span><textarea name="note" rows="2" placeholder="Delivery address, a gift message…"></textarea></label>
+      </div>
+      <p class="order__err" id="orderErr" role="alert"></p>
+      <div class="order__btns">
+        <button class="btn btn--brand btn--wide" type="submit">Order on WhatsApp <i class="btn__dot">→</i></button>
+        <a class="btn btn--line" href="https://hucochocolates.in/shop/" target="_blank" rel="noopener">Pay online ↗</a>
+      </div>
+      <ul class="contact" id="contact"></ul>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot" id="foot">
+  <div class="foot__big" aria-hidden="true"><span class="kn">ಹುಕೋ</span> <span>HUCO</span></div>
+  <div class="foot__grid">
+    <div>
+      <img src="assets/img/logo.png" alt="Huco Chocolates" class="foot__logo" width="120" height="120" loading="lazy">
+      <p class="foot__tag">Crafted with Love ❤ &amp; Purity ✨<br>100% Natural.</p>
+    </div>
+    <div><h4>Shop</h4><ul id="footShop"></ul></div>
+    <div><h4>Help</h4><ul id="footHelp"></ul></div>
+    <div><h4>Visit</h4><ul id="footVisit"></ul></div>
+  </div>
+  <p class="foot__copy">© <span id="year"></span> Huco Chocolates. All rights reserved.</p>
+</footer>
+
+<!-- product dialog -->
+<dialog class="modal" id="modal">
+  <button class="modal__x" id="modalX" aria-label="Close">×</button>
+  <div class="modal__img"><img id="modalImg" alt=""></div>
+  <div class="modal__body">
+    <p class="eyebrow" id="modalCat"></p>
+    <h3 id="modalName"></h3>
+    <p id="modalDesc"></p>
+    <p class="modal__price"><s id="modalMrp"></s> <b id="modalPrice"></b> <span id="modalOff"></span></p>
+    <div class="modal__btns">
+      <button class="btn btn--brand" id="modalAdd">+ Add to box</button>
+      <a class="btn btn--line" id="modalBuy" target="_blank" rel="noopener">Buy on store ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- floating box bar (phones / tablets) -->
+<div class="minibar" id="minibar" aria-live="polite">
+  <a class="minibar__info" href="#box"><span class="minibar__count" id="miniCount">0</span><span><small>Your box</small><b id="miniTotal">₹0</b></span></a>
+  <a class="btn btn--gold btn--sm" href="#order">Order <i class="btn__dot">→</i></a>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
